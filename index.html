@@ -674,13 +674,55 @@ p { line-height: 1.5; }
 const LOCATION = 'Cafè degli Artisti, Via Valera, Anzano del Parco (CO)';
 
 const GINS = [
-  { name: 'Opihr Oriental', category: 'botanical', botanical: 'Ginepro, Pepe Nero, Coriandolo', desc: 'Un gin speziato con forti note orientali e retrogusto caldo di pepe.' },
-  { name: 'Hendrick’s Neptunia', category: 'botanical', botanical: 'Alghe marine, Timo, Brezza marina', desc: 'Una versione marittima ricca di erbe costiere e un tocco salino unico.' },
-  { name: 'Tanqueray No. Ten', category: 'citrus', botanical: 'Pompelmo intero, Arancia, Lime', desc: 'Distillato esclusivamente con agrumi freschi interi per una freschezza esplosiva.' },
-  { name: 'Malfy con Limone', category: 'citrus', botanical: 'Limoni di Amalfi, Ginepro', desc: 'Ultraleggero, profumatissimo, richiama istantaneamente il sole del Sud.' },
-  { name: 'Bitter Campari Craft', category: 'bitter', botanical: 'Erbe amare, Radici, Scorze', desc: 'La spina dorsale dei nostri Negroni speciali preparati a regola d\'arte.' },
-  { name: 'Amaro Jefferson', category: 'bitter', botanical: 'Rosmarino, Origano, Arancia amara', desc: 'Amaro naturale pluripremiato, perfetto da gustare liscio a fine serata.' }
+  // BOTANICI & ERBACEI
+  { name: 'Opihr Oriental Spiced', category: 'botanical', botanical: 'Ginepro, Pepe Nero, Coriandolo, Cardamomo', desc: 'Un viaggio speziato lungo la via della seta con caldi accenti di pepe nero e spezie esotiche.' },
+  { name: 'Hendrick’s Neptunia', category: 'botanical', botanical: 'Alghe marine, Timo costiero, Brezza marina', desc: 'Edizione limitata che cattura la magia del mare con una fresca e misteriosa infusione salina.' },
+  { name: 'Monkey 47 Schwarzwald', category: 'botanical', botanical: '47 botaniche della Foresta Nera, Mirtillo rosso', desc: 'Il Re indiscusso dei gin complessi. Note boscose, fruttate ed erbacee in una complessità mistica.' },
+  { name: 'Gin Mare Mediterranean', category: 'botanical', botanical: 'Oliva Arbequina, Rosmarino, Timo, Basilico', desc: 'L\'essenza liquida del Mediterraneo. Erbaceo, sapido, superbo se guarnito con un rametto di rosmarino.' },
+  { name: 'The Botanist Islay Dry', category: 'botanical', botanical: '22 erbe selvatiche autoctone di Islay', desc: 'Distillato lentamente sull\'isola del whisky, offre un profilo floreale profondo e un finale setoso.' },
+  { name: 'Nordés Atlantic Galician', category: 'botanical', botanical: 'Uva Albarino, Salvia, Alloro, Eucalipto', desc: 'Rivoluzionario gin galiziano a base di distillato di vino. Estremamente aromatico, floreale e balsamico.' },
+  { name: 'Sabatini Tuscan Gin', category: 'botanical', botanical: 'Finocchietto selvatico, Salvia, Timo, Lavanda', desc: 'Un giardino toscano racchiuso in bottiglia. Profilo balsamico, pulito e tipicamente italiano.' },
+  
+  // AGRUMATI & FRESCHI
+  { name: 'Tanqueray No. Ten', category: 'citrus', botanical: 'Pompelmo rosa intero, Lime, Arancia, Camomilla', desc: 'Il punto di riferimento per il cocktail Martini. Gli agrumi freschi esplodono al palato mitigati dai fiori.' },
+  { name: 'Malfy con Limone', category: 'citrus', botanical: 'Limoni della Costiera Amalfitana, Ginepro', desc: 'Fresco, vibrante e spudoratamente estivo. Profuma di sole, di mare e di limoni appena colti.' },
+  { name: 'Engine Pure Organic', category: 'citrus', botanical: 'Salvia ligure, Limone di Sicilia, Liquirizia', desc: 'Gin biologico piemontese racchiuso in una lattina d\'olio motore. Note agrumate fresche bilanciate dal tocco della salvia.' },
+  { name: 'Portofino Dry Gin', category: 'citrus', botanical: 'Limone, Mandarino, Maggiorana, Lavanda', desc: 'Un omaggio alla celebre riviera ligure. Note fresche di agrumi si fondono con erbe aromatiche costiere.' },
+  { name: 'Malfy con Arancia', category: 'citrus', botanical: 'Arance rosse di Sicilia, Pompelmo, Ginepro', desc: 'Colore rubino e sapore agrodolce. Esalta in modo straordinario qualsiasi variante di Gin Tonic estivo.' },
+  { name: 'Roku Japanese Gin', category: 'citrus', botanical: 'Yuzu, Fiore di Sakura, Tè Sencha, Pepe Sansho', desc: 'Un capolavoro di armonia giapponese. Lo Yuzu regala un attacco agrumato nitido seguito da note di tè verde.' },
+
+  // BITTER & AMARI CRAFT
+  { name: 'Bitter Campari Craft', category: 'bitter', botanical: 'Erbe amare, Radici, Scorze d\'agrumi', desc: 'La spina dorsale rossa dei nostri Negroni speciali preparati a regola d\'arte.' },
+  { name: 'Amaro Jefferson', category: 'bitter', botanical: 'Rosmarino, Origano, Arancia amara, Bergamotto', desc: 'Amaro naturale pluripremiato, perfetto da gustare liscio con ghiaccio e scorza di arancia.' },
+  { name: 'Select Aperitivo', category: 'bitter', botanical: '30 botaniche tra cui Rabarbaro e Ginepro', desc: 'Nato a Venezia nel 1920. Sapore complesso e bilanciato, perfetto per uno Spritz alternativo.' },
+  { name: 'Amaro Nonino Quintessentia', category: 'bitter', botanical: 'Erbe alpine, Acquavite d\'uva invecchiata in barrique', desc: 'Elegante e vellutato. Un amaro nobile con caldi sentori di spezie, arancia candita e albicocca.' },
+  { name: 'Fernet-Branca Premium', category: 'bitter', botanical: '27 erbe e spezie da 4 continenti', desc: 'Profondo, intensamente balsamico e mentolato. Il preferito dei bartender per chiudere la serata.' },
+  { name: 'Cynar Ricetta Artigianale', category: 'bitter', botanical: 'Foglie di carciofo, Erbe aromatiche segrete', desc: 'Un classico intramontabile erbaceo, piacevolmente legnoso, perfetto per un cocktail d\'avanguardia.' }
 ];
+
+// Database di risposte locali per far funzionare l'Oracolo anche senza API Key
+const MOCK_ORACLE_RESPONSES = {
+  malinconico: [
+    "Il tempo ad Anzano scorre, ma nel tuo bicchiere si ferma. Ti consiglio un Hendrick's Neptunia con tonica dry: profondo, salino, come i ricordi che vorresti trattenere. Non guardare l'orologio stasera.",
+    "L'orologio batte i rintocchi della malinconia. Affoga i pensieri in un Opihr Oriental speziato: pepe nero e ginepro per risvegliare l'anima rock. Domani è un altro giorno, stasera siamo qui."
+  ],
+  elettrizzato: [
+    "L'energia del palco live vibra già nelle tue vene. Per te Tanqueray No. Ten con twist di pompelmo rosa: esplosivo, fresco, elettrico. Preparati a scatenare la muta del fine settimana!",
+    "Sei una dinamo stasera. Domiamo questa carica con un Malfy con Limone: frizzante e solare come un assolo di chitarra rock. Il palco ti aspetta, bevi con stile."
+  ],
+  allenamento: [
+    "I campi di Anzano ti hanno prosciugato, ma il bancone ti rimetterà in sesto. Prova un rinfrescante Bitter Campari Craft con soda e arancia: amaro, rigenerante, metodico.",
+    "Post-fatica sportiva? Ti meriti un Amaro Jefferson liscio, con ghiaccio e rosmarino. Erbe selvatiche per guarire i muscoli e riconnetterti con la notte. Ottima sessione."
+  ],
+  ispirazione: [
+    "La follia dell'artista richiede carburante fuori dagli schemi. Opihr Oriental con una spruzzata di ginger beer: speziato, pungente, visionario. Vai e crea il tuo capolavoro.",
+    "In cerca di visioni? Lasciati sedurre dal Hendrick's Neptunia con un rametto di timo fresco. Un sorso di brezza marina per risvegliare le muse addormentate del Lario."
+  ],
+  default: [
+    "L'Oracolo sente le tue vibrazioni indistinte. Ti consiglio un classico Negroni preparato con il nostro Bitter Campari Craft e ginepro speziato: l'equilibrio perfetto tra amaro e dolcezza, come il tempo.",
+    "La tua mente è un labirinto stasera. Semplifica tutto con un Tanqueray No. Ten gelido. Gli agrumi spazzeranno via le nebbie del giorno."
+  ]
+};
 
 const FOOD_ITEMS = [
   { title: 'Pinsa Margherita', price: '€ 8.50', desc: 'Impasto ad alta idratazione lievitato 72 ore, pomodoro italiano, mozzarella fior di latte, basilico fresco.' },
@@ -1066,6 +1108,36 @@ async function queryOracolo() {
   drawWave(true);
 
   responseBox.innerHTML = `ANALOG_READING // Raccolgo estratti di ginepro... sintonizzazione sui live... <span class="console-cursor"></span>`;
+
+  // SE L'API KEY È VUOTA, UTILIZZA LA SIMULAZIONE LOCALE INTELLIGENTE
+  if (!apiKey || apiKey === "") {
+    await new Promise(res => setTimeout(res, 1600)); // Simula un caricamento realistico
+    
+    let category = 'default';
+    const queryLower = query.toLowerCase();
+    
+    if (queryLower.includes('malinconico') || queryLower.includes('tempo') || queryLower.includes('scorre')) {
+      category = 'malinconico';
+    } else if (queryLower.includes('elettrizzato') || queryLower.includes('musica') || queryLower.includes('live')) {
+      category = 'elettrizzato';
+    } else if (queryLower.includes('allenamento') || queryLower.includes('campi') || queryLower.includes('distrutto') || queryLower.includes('post-')) {
+      category = 'allenamento';
+    } else if (queryLower.includes('ispirazione') || queryLower.includes('artistica') || queryLower.includes('folle')) {
+      category = 'ispirazione';
+    }
+    
+    const responses = MOCK_ORACLE_RESPONSES[category];
+    const replyText = responses[Math.floor(Math.random() * responses.length)];
+    
+    typeWriter(responseBox, replyText);
+    
+    isGenerating = false;
+    statusEl.textContent = "Pronto all'ascolto";
+    submitBtn.disabled = false;
+    cancelAnimationFrame(animFrameId);
+    drawWave(false);
+    return;
+  }
 
   const systemPrompt = `
     Sei l'Oracolo Botanico del Cafè degli Artisti di Anzano del Parco. Un locale con due anime: di giorno sport e caffè, di notte club di gineria d'avanguardia con oltre 200 etichette di gin e musica live. 
