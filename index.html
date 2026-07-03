@@ -3,622 +3,441 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cafè degli Artisti — Anzano del Parco</title>
-<meta name="description" content="Bar, gineria e live club ad Anzano del Parco (Como). Oltre 100 etichette di gin, apericena artigianale, musica dal vivo ogni venerdì.">
-<meta name="theme-color" content="#0D0F1D">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍸</text></svg>">
+<title>Cafè degli Artisti — L'Ossessione del Tempo</title>
+<meta name="description" content="Anzano del Parco (Como). Di giorno campo e caffè, di notte 100+ gin e musica dal vivo. Il venerdì è live.">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥃</text></svg>">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
-/* ============================================================
-   CAFÈ DEGLI ARTISTI — DESIGN TOKENS
-   Filosofia: "un locale, due anime". La pagina attraversa un
-   giorno intero (12:00 -> 01:00) man mano che si scrolla.
-   ============================================================ */
+/* ==========================================================
+   CAFÈ DEGLI ARTISTI — L'OSSESSIONE DEL TEMPO
+   Sistema: Brutalismo Editoriale × Cyber-Botanico.
+   Lo scroll non muove la pagina: accelera il tempo narrativo
+   del locale, da 07:00 (sport/caffè) a 01:00 (gin/live).
+   ========================================================== */
 :root{
-  /* --- palette --- */
-  --cream:        #F2ECDD; /* giorno: schiuma del caffè */
-  --espresso:     #362318; /* testo su fondo chiaro */
-  --court-green:  #2F5233; /* sport / ginepro */
-  --ink-night:    #0D0F1D; /* notte: mai nero puro */
-  --ink-night-2:  #171A2E; /* variante carte/notte */
-  --neon-magenta: #FF3C7E; /* accento live */
-  --amber-gin:    #E8A33D; /* cerniera giorno/notte */
+  --paper:#EDE9DD;   /* base giorno */
+  --ink:#0B0B0C;     /* nero strutturale, sempre presente */
+  --whistle:#FF3B1F; /* accento giorno — sport */
+  --void:#060607;    /* base notte */
+  --magenta:#FF2FB0; /* accento notte — live */
+  --toxic:#B6FF3C;   /* accento notte — botanico/glitch */
+  --amber:#FFB020;   /* colore-ponte — il Cronometro */
 
-  /* --- tipografia --- */
-  --font-display: "Fraunces", serif;
-  --font-body:    "Inter", system-ui, sans-serif;
-  --font-mono:    "Space Mono", monospace;
-
-  /* --- superfici runtime (cambiano via [data-time-of-day]) --- */
-  --surface: var(--cream);
-  --on-surface: var(--espresso);
-  --nav-bg: rgba(242,236,221,0.85);
-
-  --radius: 18px;
-  --tab-bar-h: 64px;
+  --f-display:"Anton", sans-serif;
+  --f-body:"Space Grotesk", sans-serif;
+  --f-mono:"Space Mono", monospace;
 }
 
 *{ box-sizing:border-box; }
-html{ scroll-behavior:smooth; }
+html{ background:var(--paper); }
 body{
   margin:0;
-  font-family:var(--font-body);
-  background:var(--cream);
-  color:var(--espresso);
-  -webkit-font-smoothing:antialiased;
+  font-family:var(--f-body);
+  background:var(--paper);
+  color:var(--ink);
   overflow-x:hidden;
-  transition: background-color .8s ease, color .8s ease;
+  -webkit-font-smoothing:antialiased;
 }
-img,svg{ display:block; max-width:100%; }
-a{ color:inherit; }
-h1,h2,h3{ font-family:var(--font-display); margin:0; line-height:1.05; }
-.eyebrow{
-  font-family:var(--font-mono);
-  font-size:.75rem;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  opacity:.75;
-}
-.section{ position:relative; padding:6rem 1.25rem 5rem; max-width:1100px; margin:0 auto; }
-.btn{
-  display:inline-flex; align-items:center; gap:.5rem;
-  font-family:var(--font-body); font-weight:600; font-size:.95rem;
-  padding:.9rem 1.4rem; border-radius:999px; border:1px solid currentColor;
-  text-decoration:none; cursor:pointer; background:transparent; color:inherit;
-  min-height:48px; /* zona pollice: target touch >= 48px */
-  transition: transform .2s ease, background-color .2s ease;
-}
-.btn:active{ transform:scale(.96); }
-.btn--solid{ background:var(--espresso); color:var(--cream); border-color:var(--espresso); }
+body[data-phase="night"]{ background:var(--void); color:var(--paper); }
+h1,h2,h3{ font-family:var(--f-display); text-transform:uppercase; margin:0; line-height:.86; letter-spacing:-.01em; }
+p{ margin:0; }
 
-/* rispetto motion ridotto: sempre per ultimo, vince su tutto */
+.grain{
+  position:fixed; inset:0; z-index:5; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 @media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms !important;
-    animation-iteration-count:1 !important;
-    transition-duration:.01ms !important;
-    scroll-behavior:auto !important;
-  }
+  *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
 
-/* ============================================================
-   L'ARCO DEL GIORNO — elemento firma
-   Barra fissa in alto: rappresenta l'intera giornata del locale.
-   Il puntino sole->luna scorre via CSS scroll-driven animation
-   (animation-timeline:scroll) quando supportata dal browser.
-   ============================================================ */
-.day-arc{
-  position:fixed; top:0; left:0; right:0; height:4px; z-index:60;
-  background:linear-gradient(90deg,
-    var(--cream) 0%, var(--amber-gin) 45%, var(--ink-night) 100%);
+/* ==========================================================
+   IL CRONOMETRO VIVENTE — elemento firma, persistente
+   ========================================================== */
+.chrono{
+  position:fixed; top:0; right:0; z-index:70;
+  display:flex; align-items:center; gap:.5rem;
+  padding:.6rem .9rem;
+  background:var(--ink); color:var(--amber);
+  font-family:var(--f-mono); font-weight:700;
+  border-bottom-left-radius:6px;
+  box-shadow:0 0 0 1px rgba(255,176,32,.25);
 }
-.day-arc__sun{
-  position:absolute; top:50%; left:0;
-  width:12px; height:12px; border-radius:50%;
-  transform:translate(-50%,-50%);
-  background:#FFE9A8;
-  box-shadow:0 0 10px 3px rgba(255,201,90,.9);
-  animation: sun-to-moon linear both;
-  animation-timeline: scroll(root);
-  animation-range: 0% 100%;
+@media(max-width:640px){
+  .chrono{ top:0; left:0; right:0; justify-content:center; border-radius:0; font-size:.85rem; padding:.5rem; }
 }
-@keyframes sun-to-moon{
-  0%   { left:0%;   background:#FFE9A8; box-shadow:0 0 10px 3px rgba(255,201,90,.9); }
-  45%  { left:45%;  background:var(--amber-gin); box-shadow:0 0 10px 3px rgba(232,163,61,.8); }
-  100% { left:97%;  background:#E7E9F5; box-shadow:0 0 8px 3px rgba(231,233,245,.7); }
-}
-/* fallback: se il browser non supporta scroll-driven animation, il punto resta discreto invece di stare fermo a metà */
-@supports not (animation-timeline: scroll(root)){
-  .day-arc__sun{ display:none; }
+.chrono__time{ font-size:1.1rem; letter-spacing:.05em; }
+.chrono__sec{ opacity:.6; font-size:.85rem; width:2.2ch; text-align:left; }
+.chrono__label{ font-size:.6rem; letter-spacing:.14em; opacity:.55; text-transform:uppercase; }
+.chrono.is-glitch{ animation: chrono-glitch .22s steps(2,end) 2; }
+@keyframes chrono-glitch{
+  0%{ text-shadow:2px 0 var(--magenta), -2px 0 var(--toxic); transform:translateX(0); }
+  50%{ text-shadow:-3px 0 var(--magenta), 3px 0 var(--toxic); transform:translateX(1px); }
+  100%{ text-shadow:none; transform:translateX(0); }
 }
 
-/* ============================================================
-   NAV
-   ============================================================ */
-.nav{
-  position:fixed; top:4px; left:0; right:0; z-index:50;
-  display:flex; align-items:center; justify-content:space-between;
-  padding:.85rem 1.25rem;
-  background:var(--nav-bg);
-  backdrop-filter:blur(10px);
-  transition: background-color .8s ease;
-}
-.nav__logo{ font-family:var(--font-display); font-weight:700; font-size:1.05rem; letter-spacing:.01em; }
-.nav__links{ display:none; gap:1.5rem; font-size:.9rem; font-weight:500; }
-@media(min-width:820px){ .nav__links{ display:flex; } }
-
-/* ============================================================
-   1. HERO
-   ============================================================ */
-.hero{
-  min-height:100svh;
+/* ==========================================================
+   ATTO 0 — IL FISCHIO
+   ========================================================== */
+.act0{
+  min-height:100svh; position:relative; overflow:hidden;
   display:flex; flex-direction:column; justify-content:center;
-  padding:6.5rem 1.25rem 4rem;
+  padding:5rem 1.25rem;
   background:
-    radial-gradient(ellipse at 70% 20%, rgba(47,82,51,.12), transparent 55%),
-    var(--cream);
-  position:relative; overflow:hidden;
+    repeating-linear-gradient(90deg, rgba(11,11,12,.04) 0 1px, transparent 1px 44px),
+    var(--paper);
 }
-.hero__eyebrow{ color:var(--court-green); font-weight:700; }
-.hero h1{
-  font-size:clamp(2.4rem, 9vw, 4.2rem);
-  margin:.6rem 0 1rem;
-  max-width:11ch;
+.act0__stripe{
+  position:absolute; left:-10%; top:38%; width:130%; height:64px;
+  background:var(--whistle); transform:rotate(-4deg); z-index:1;
+  opacity:.94;
 }
-.hero h1 em{ font-style:italic; color:var(--neon-magenta); }
-.hero p{ font-size:1.05rem; max-width:38ch; opacity:.85; margin-bottom:2rem; }
-.hero__ctas{ display:flex; flex-wrap:wrap; gap:.75rem; }
-
-.hero__scene{
-  margin-top:3.5rem; position:relative; height:220px;
-  display:flex; align-items:flex-end; justify-content:center;
+.act0__row{ position:relative; z-index:2; display:flex; flex-direction:column; gap:0; }
+.act0__word{ font-size:clamp(3.4rem, 20vw, 11rem); white-space:nowrap; }
+.act0__word--l{ margin-left:-2vw; }
+.act0__word--r{ margin-left:14vw; color:var(--whistle); -webkit-text-stroke:2px var(--ink); }
+.act0__meta{
+  position:relative; z-index:2; margin-top:2rem;
+  font-family:var(--f-mono); font-size:.85rem; max-width:38ch;
 }
-.hero__bottle{ width:120px; z-index:2; }
-.hero__botanical{
-  position:absolute; width:34px; opacity:.9;
-  animation: float 6s ease-in-out infinite;
-}
-.hero__botanical--1{ top:6%;  left:20%; animation-delay:0s; }
-.hero__botanical--2{ top:18%; right:18%; animation-delay:1.4s; width:26px; }
-.hero__botanical--3{ top:40%; left:8%;  animation-delay:2.8s; width:22px; }
-@keyframes float{
-  0%,100%{ transform:translateY(0) rotate(0deg); }
-  50%{ transform:translateY(-14px) rotate(8deg); }
+.act0__corner{
+  position:absolute; bottom:1.25rem; left:1.25rem; z-index:2;
+  font-family:var(--f-mono); font-size:.7rem; letter-spacing:.1em; opacity:.6;
 }
 
-/* l'ombra che si allunga: racconta il tempo che passa mentre si esce dalla hero */
-.hero__shadow{
-  position:absolute; bottom:0; left:50%;
-  width:140px; height:14px; border-radius:50%;
-  background:radial-gradient(ellipse, rgba(54,35,24,.35), transparent 70%);
-  transform-origin:center;
-  animation: shadow-grow linear both;
-  animation-timeline: view();
-  animation-range: cover 0% cover 100%;
+/* ==========================================================
+   LO STRAPPO — transizione giorno/notte
+   ========================================================== */
+.tear-stage{ position:relative; height:100svh; }
+.tear-stage__inner{ position:sticky; top:0; height:100svh; overflow:hidden; }
+.tear-layer{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:2rem; }
+.tear-layer--day{
+  background:var(--paper); color:var(--ink); z-index:3;
+  clip-path: polygon(0% -20%,100% -20%,100% 100%,0% 100%);
 }
-@keyframes shadow-grow{
-  from{ transform:translateX(-50%) scaleX(.5); opacity:.25; }
-  to{   transform:translateX(-50%) scaleX(2.1); opacity:.6; }
-}
-@supports not (animation-timeline: view()){
-  .hero__shadow{ transform:translateX(-50%) scaleX(1); opacity:.4; }
-}
-
-.hero__scroll-cue{
-  position:absolute; bottom:1.2rem; left:50%; transform:translateX(-50%);
-  font-family:var(--font-mono); font-size:.7rem; letter-spacing:.1em;
-  display:flex; flex-direction:column; align-items:center; gap:.4rem;
-  opacity:.6; animation: bob 1.8s ease-in-out infinite;
-}
-@keyframes bob{ 0%,100%{ transform:translate(-50%,0); } 50%{ transform:translate(-50%,6px); } }
-
-/* ============================================================
-   2 & 3 — GINERIA / FOOD (versione leggera per il flusso narrativo)
-   ============================================================ */
-.gineria{ background:linear-gradient(180deg, var(--cream), #F6DFAE); }
-.gineria .stat{
-  font-family:var(--font-display); font-size:clamp(3rem,12vw,5rem);
-  color:var(--amber-gin); font-weight:700;
-}
-.gineria__grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:.75rem; margin-top:2rem; }
-@media(min-width:640px){ .gineria__grid{ grid-template-columns:repeat(4,1fr); } }
-.gineria__tag{
-  border:1px solid rgba(54,35,24,.2); border-radius:var(--radius);
-  padding:1rem; font-family:var(--font-mono); font-size:.8rem;
-  animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% cover 35%;
-}
-@keyframes rise-in{ from{ opacity:0; transform:translateY(24px);} to{ opacity:1; transform:translateY(0);} }
-
-.food{ background:linear-gradient(180deg, #F6DFAE, #C97B4E1a), var(--cream); }
-
-/* ============================================================
-   4. EVENTI — sezione notturna, calendario dinamico serverless
-   ============================================================ */
-.eventi{
+.tear-layer--night{
+  z-index:1;
   background:
-    conic-gradient(from 200deg at 80% -10%, rgba(255,60,126,.18), transparent 35%),
-    var(--ink-night);
-  color:#EDEBF5;
+    conic-gradient(from 210deg at 78% -8%, rgba(255,47,176,.22), transparent 34%),
+    conic-gradient(from 30deg at 15% 110%, rgba(182,255,60,.14), transparent 40%),
+    var(--void);
+  color:var(--paper);
 }
-.eventi h2, .eventi .eyebrow{ color:#fff; }
-.eventi .eyebrow{ color:var(--neon-magenta); }
-.eventi__filters{
-  display:flex; gap:.5rem; overflow-x:auto; margin:1.75rem 0 2rem;
-  -webkit-overflow-scrolling:touch;
-}
-.chip{
-  font-family:var(--font-mono); font-size:.75rem; white-space:nowrap;
-  padding:.55rem 1rem; border-radius:999px; border:1px solid rgba(237,235,245,.35);
-  background:transparent; color:inherit; cursor:pointer; min-height:44px;
-}
-.chip[aria-pressed="true"]{ background:var(--neon-magenta); border-color:var(--neon-magenta); color:#160910; font-weight:700; }
+.tear-layer h2{ font-size:clamp(2.4rem,10vw,5.5rem); }
+.tear-layer__sub{ font-family:var(--f-mono); font-size:.85rem; margin-top:1rem; opacity:.75; }
+.tear-layer--night .tear-layer__sub{ color:var(--toxic); opacity:1; }
 
-.event-list{ display:grid; gap:1.1rem; }
-@media(min-width:720px){ .event-list{ grid-template-columns:1fr 1fr; } }
+.vine{ position:absolute; inset:0; pointer-events:none; opacity:.35; z-index:4; }
+.vine path{ stroke:var(--toxic); stroke-width:1.4; fill:none; }
 
-.event-card{
-  position:relative;
-  background:var(--ink-night-2);
-  border-radius:14px;
-  padding:1.25rem 1.35rem;
-  border:1px dashed rgba(237,235,245,.3);
-  display:flex; flex-direction:column; gap:.6rem;
-  animation: ticket-in linear both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 30%;
+/* ==========================================================
+   ATTO 3 — IL VENERDÌ LIVE (card evento a timbro)
+   ========================================================== */
+.act3{
+  position:relative; z-index:2; padding:5rem 1.25rem 6rem;
+  background:
+    conic-gradient(from 180deg at 85% 0%, rgba(255,47,176,.16), transparent 30%),
+    var(--void);
+  color:var(--paper);
 }
-/* tacche del biglietto */
-.event-card::before,.event-card::after{
-  content:""; position:absolute; top:50%; width:18px; height:18px;
-  background:var(--ink-night); border-radius:50%; transform:translateY(-50%);
-}
-.event-card::before{ left:-9px; }
-.event-card::after{ right:-9px; }
+.act3__head{ margin-bottom:2.5rem; }
+.act3__eyebrow{ font-family:var(--f-mono); font-size:.75rem; letter-spacing:.14em; color:var(--magenta); }
+.act3 h2{ font-size:clamp(2.2rem,9vw,4.5rem); margin-top:.4rem; }
 
-@keyframes ticket-in{
-  from{ opacity:0; transform:translateY(30px) rotate(var(--tilt,-1.2deg)); }
-  to{   opacity:1; transform:translateY(0) rotate(var(--tilt,-1.2deg)); }
-}
-.event-card:nth-child(even){ --tilt:1.2deg; }
+.flyer-wall{ display:grid; gap:1.5rem; max-width:900px; }
+@media(min-width:760px){ .flyer-wall{ grid-template-columns:1fr 1fr; } }
 
-.event-card__date{
-  font-family:var(--font-mono); font-size:.75rem; letter-spacing:.08em;
-  color:var(--amber-gin); text-transform:uppercase;
+.flyer{
+  position:relative; background:#100E14; border:1px solid rgba(237,233,221,.14);
+  padding:1.4rem 1.4rem 1.6rem; transform:rotate(var(--r,-1.4deg));
+  isolation:isolate;
 }
-.event-card__title{ font-family:var(--font-display); font-size:1.35rem; font-weight:600; }
-.event-card__desc{ font-size:.9rem; opacity:.8; line-height:1.5; }
-.event-card__actions{ display:flex; gap:.6rem; margin-top:.4rem; flex-wrap:wrap; }
-.event-card__actions .btn{ font-size:.82rem; padding:.6rem 1rem; }
-.btn--ghost{ border-color:rgba(237,235,245,.4); }
-.btn--neon{ background:var(--neon-magenta); border-color:var(--neon-magenta); color:#160910; }
+.flyer:nth-child(2n){ --r:1.2deg; }
+.flyer:nth-child(3n){ --r:-0.7deg; }
+.flyer__tape{
+  position:absolute; top:-10px; width:54px; height:20px;
+  background:rgba(237,233,221,.16); border:1px solid rgba(237,233,221,.2);
+}
+.flyer__tape--l{ left:14px; transform:rotate(-6deg); }
+.flyer__tape--r{ right:14px; transform:rotate(5deg); }
 
-.sr-only{
-  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
-  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
-}
+.flyer__cat{ font-family:var(--f-mono); font-size:.68rem; letter-spacing:.12em; color:var(--toxic); text-transform:uppercase; }
+.flyer__date{ font-family:var(--f-mono); font-size:.78rem; color:var(--amber); margin-top:.3rem; }
+.flyer__title{ font-family:var(--f-display); font-size:1.7rem; text-transform:uppercase; margin:.5rem 0; line-height:.95; }
+.flyer__desc{ font-size:.86rem; opacity:.75; line-height:1.5; margin-bottom:1.1rem; }
 
-/* ============================================================
-   5. CONTATTI
-   ============================================================ */
-.contatti{ background:var(--ink-night); color:#EDEBF5; padding-bottom:calc(5rem + var(--tab-bar-h)); }
-.contatti .stars{
-  position:absolute; inset:0; pointer-events:none;
-  background-image:
-    radial-gradient(1.5px 1.5px at 10% 20%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 80% 10%, #fff, transparent),
-    radial-gradient(1px 1px at 60% 40%, #fff, transparent),
-    radial-gradient(1px 1px at 30% 70%, #fff, transparent);
-  opacity:.35;
+.flyer__action{ position:relative; min-height:56px; }
+.punch-btn{
+  display:flex; align-items:center; gap:.6rem;
+  width:100%; min-height:52px; padding:.7rem 1rem;
+  background:transparent; border:2px dashed rgba(237,233,221,.4); border-radius:999px;
+  color:var(--paper); font-family:var(--f-mono); font-size:.78rem; letter-spacing:.06em;
+  text-transform:uppercase; cursor:pointer;
 }
-.orari{ font-family:var(--font-mono); font-size:.9rem; line-height:1.9; margin-top:1rem; }
+.punch-btn__hole{
+  width:20px; height:20px; border-radius:50%; border:2px solid var(--paper); flex:none;
+  transition: background-color .2s ease;
+}
+.punch-btn:hover .punch-btn__hole{ background:var(--paper); }
 
-/* ============================================================
-   TAB BAR MOBILE — zona pollice
-   ============================================================ */
-.tab-bar{
-  position:fixed; bottom:0; left:0; right:0; z-index:55;
-  display:flex; justify-content:space-around; align-items:center;
-  height:var(--tab-bar-h);
-  padding-bottom:env(safe-area-inset-bottom);
-  background:rgba(13,15,29,.92); backdrop-filter:blur(10px);
-  border-top:1px solid rgba(237,235,245,.12);
+.stamp-row{ display:none; gap:.6rem; flex-wrap:wrap; }
+.flyer.is-punched .punch-btn{ display:none; }
+.flyer.is-punched .stamp-row{ display:flex; }
+
+.hole-mark{
+  position:absolute; left:14px; top:50%; width:0; height:0; border-radius:50%;
+  background:var(--void); transform:translateY(-50%); z-index:2;
+  box-shadow:inset 0 0 0 2px rgba(237,233,221,.25);
 }
-@media(min-width:820px){ .tab-bar{ display:none; } }
-.tab-bar a{
-  display:flex; flex-direction:column; align-items:center; gap:.2rem;
-  color:#EDEBF5; text-decoration:none; font-size:.65rem; font-family:var(--font-mono);
-  min-width:48px; min-height:48px; justify-content:center;
+.flyer.is-punched .hole-mark{ animation: punch-open .38s cubic-bezier(.2,1.6,.4,1) forwards; }
+@keyframes punch-open{ from{ width:0; height:0; } to{ width:26px; height:26px; } }
+
+.stamp{
+  font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase;
+  padding:.6rem .9rem; border:2px solid currentColor; border-radius:4px;
+  background:transparent; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center;
+  min-height:44px;
+  animation: stamp-in .3s cubic-bezier(.3,1.5,.4,1) both;
 }
-.tab-bar a svg{ width:20px; height:20px; }
-body{ padding-bottom:var(--tab-bar-h); }
-@media(min-width:820px){ body{ padding-bottom:0; } }
+.stamp--google{ color:var(--toxic); transform:rotate(-4deg); }
+.stamp--ics{ color:var(--magenta); transform:rotate(3deg); animation-delay:.08s; }
+@keyframes stamp-in{ from{ opacity:0; transform:scale(1.6) rotate(0deg); } }
+.stamp.is-done{ background:currentColor; color:var(--void) !important; }
+
+/* ==========================================================
+   ATTO 4 — ULTIMO GIRO
+   ========================================================== */
+.act4{
+  position:relative; z-index:2; padding:5rem 1.25rem 7rem; background:var(--void); color:var(--paper);
+  border-top:1px solid rgba(237,233,221,.12);
+}
+.act4 h2{ font-size:clamp(2rem,8vw,4rem); }
+.act4__meta{ font-family:var(--f-mono); font-size:.85rem; opacity:.75; margin-top:1rem; line-height:1.8; }
+.act4__cta{
+  display:inline-flex; margin-top:2rem; padding:.9rem 1.4rem; border:2px solid var(--amber); color:var(--amber);
+  font-family:var(--f-mono); font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; text-decoration:none;
+  min-height:48px; align-items:center;
+}
 </style>
 </head>
-<body>
+<body data-phase="day">
 
-<div class="day-arc" aria-hidden="true"><div class="day-arc__sun"></div></div>
+<div class="grain" aria-hidden="true"></div>
 
-<nav class="nav">
-  <span class="nav__logo">Cafè degli Artisti</span>
-  <div class="nav__links">
-    <a href="#gineria">Gineria</a>
-    <a href="#food">Food</a>
-    <a href="#eventi">Eventi</a>
-    <a href="#contatti">Dove siamo</a>
+<div class="chrono" id="chrono" aria-hidden="true">
+  <span class="chrono__label">Ora del locale</span>
+  <span class="chrono__time" id="chronoTime">07:00</span>
+  <span class="chrono__sec" id="chronoSec">00</span>
+</div>
+
+<section class="act0">
+  <div class="act0__stripe" aria-hidden="true"></div>
+  <div class="act0__row">
+    <h1 class="act0__word act0__word--l" id="wordL">DUE</h1>
+    <h1 class="act0__word act0__word--r" id="wordR">ANIME</h1>
   </div>
-</nav>
+  <p class="act0__meta">Anzano del Parco · Via Valera — di giorno campo e caffè, dopo le 19:00 gineria e live. Scorri per far correre il tempo.</p>
+  <span class="act0__corner">ATTO 0 / IL FISCHIO</span>
+</section>
 
-<!-- ================= 1. HERO ================= -->
-<header class="hero" id="hero">
-  <span class="eyebrow hero__eyebrow">Anzano del Parco · Via Valera</span>
-  <h1>Un locale.<br>Due <em>anime</em>.</h1>
-  <p>Di giorno campo sportivo e caffetteria. Al calar del sole, oltre 100 etichette di gin e musica dal vivo ogni venerdì.</p>
-  <div class="hero__ctas">
-    <a class="btn btn--solid" href="#eventi">Il venerdì è live</a>
-    <a class="btn" href="#gineria">Scopri la Gineria</a>
-  </div>
-
-  <div class="hero__scene" aria-hidden="true">
-    <div class="hero__shadow"></div>
-    <svg class="hero__bottle" viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M40 10h20v22c10 6 14 16 14 28v110a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10V60c0-12 4-22 14-28V10z"
-            stroke="#362318" stroke-width="2.5" fill="none"/>
-      <rect x="38" y="8" width="24" height="10" rx="2" stroke="#2F5233" stroke-width="2.5"/>
-      <line x1="26" y1="120" x2="74" y2="120" stroke="#E8A33D" stroke-width="2"/>
-      <text x="50" y="105" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#2F5233">GIN</text>
-    </svg>
-    <svg class="hero__botanical hero__botanical--1" viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="#2F5233"/></svg>
-    <svg class="hero__botanical hero__botanical--2" viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="#E8A33D"/></svg>
-    <svg class="hero__botanical hero__botanical--3" viewBox="0 0 40 40"><circle cx="20" cy="20" r="7" fill="#2F5233"/></svg>
-  </div>
-
-  <span class="hero__scroll-cue">SCORRI ↓ 12:00</span>
-</header>
-
-<!-- ================= 2. LA GINERIA (versione sintetica) ================= -->
-<section class="section gineria" id="gineria">
-  <span class="eyebrow">18:00 · L'ora dorata</span>
-  <h2 style="font-size:clamp(1.8rem,6vw,2.6rem); margin:.5rem 0 1rem;">La Gineria</h2>
-  <p style="max-width:42ch; opacity:.85;">Gin, vermouth d'autore, bitter e amari craft. Una selezione da esplorare un botanico alla volta.</p>
-  <div class="stat">127</div>
-  <p class="eyebrow" style="margin-top:-.5rem;">etichette in carta</p>
-  <div class="gineria__grid">
-    <div class="gineria__tag">Agrumato</div>
-    <div class="gineria__tag">Floreale</div>
-    <div class="gineria__tag">Speziato</div>
-    <div class="gineria__tag">Mediterraneo</div>
+<section class="tear-stage" id="tearStage">
+  <div class="tear-stage__inner">
+    <div class="tear-layer tear-layer--night">
+      <div>
+        <h2>Il buio<br>arriva</h2>
+        <p class="tear-layer__sub">19:00 — LA GINERIA SI ACCENDE</p>
+      </div>
+    </div>
+    <div class="tear-layer tear-layer--day" id="layerDay">
+      <svg class="vine" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
+        <path id="vinePath" d="M0,40 C60,60 40,120 100,110 C160,100 140,40 200,60" stroke-dasharray="400" stroke-dashoffset="400"/>
+      </svg>
+      <div>
+        <h2>Ultimo<br>caffè</h2>
+        <p class="tear-layer__sub">ATTO 2 / IL TABELLONE — pinse e taglieri fino alle 19:00</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ================= 3. FOOD & APERITIVO (versione sintetica) ================= -->
-<section class="section food" id="food">
-  <span class="eyebrow" style="color:var(--court-green);">19:00 · Apericena</span>
-  <h2 style="font-size:clamp(1.8rem,6vw,2.6rem); margin:.5rem 0 1rem;">Pinse, taglieri, sfizi al forno</h2>
-  <p style="max-width:42ch; opacity:.85;">Pinse romane, piadine, toast gourmet e taglieri pensati per accompagnare ogni drink della Gineria.</p>
+<section class="act3" id="eventi">
+  <div class="act3__head">
+    <span class="act3__eyebrow">ATTO 3 / IL VENERDÌ LIVE</span>
+    <h2>Muro dei<br>flyer</h2>
+  </div>
+  <div class="flyer-wall" id="flyerWall"></div>
 </section>
 
-<!-- ================= 4. EVENTI ================= -->
-<section class="section eventi" id="eventi">
-  <span class="eyebrow">21:30 · Sali sul palco</span>
-  <h2 style="font-size:clamp(1.8rem,6vw,2.6rem); margin:.5rem 0;">Il Venerdì è Live</h2>
-  <p style="max-width:42ch; opacity:.85;">Musica dal vivo ogni venerdì, serate a tema con assaggi regionali, grandi eventi sportivi su Sky e DAZN.</p>
-
-  <div class="eventi__filters" role="group" aria-label="Filtra eventi per categoria">
-    <button class="chip" data-filter="all" aria-pressed="true">Tutti</button>
-    <button class="chip" data-filter="live">Live Music</button>
-    <button class="chip" data-filter="tema">Serate a tema</button>
-    <button class="chip" data-filter="sport">Sport</button>
-  </div>
-
-  <p id="filterStatus" class="sr-only" role="status" aria-live="polite"></p>
-
-  <div class="event-list" id="eventList"><!-- generato via JS --></div>
+<section class="act4" id="contatti">
+  <span class="act3__eyebrow" style="color:var(--amber);">ATTO 4 / ULTIMO GIRO</span>
+  <h2>01:00.<br>Si ricomincia.</h2>
+  <p class="act4__meta">Via Valera, Anzano del Parco (CO)<br>LUN–GIO 07:00–23:00 · VEN 07:00–01:00 LIVE · SAB–DOM 08:00–01:00</p>
+  <a class="act4__cta" href="https://maps.google.com/?q=Via+Valera+Anzano+del+Parco" target="_blank" rel="noopener">Apri la mappa →</a>
 </section>
 
-<!-- ================= 5. CONTATTI ================= -->
-<section class="section contatti" id="contatti">
-  <div class="stars" aria-hidden="true"></div>
-  <span class="eyebrow" style="color:var(--amber-gin);">01:00 · Ultimo giro</span>
-  <h2 style="font-size:clamp(1.8rem,6vw,2.6rem); margin:.5rem 0;">Dove siamo</h2>
-  <p style="max-width:42ch; opacity:.85;">Via Valera, Anzano del Parco (CO) — all'interno del centro sportivo.</p>
-  <div class="orari">
-    LUN–GIO&nbsp;&nbsp;07:00 – 23:00<br>
-    VEN&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;07:00 – 01:00 · LIVE<br>
-    SAB–DOM&nbsp;08:00 – 01:00
-  </div>
-  <div class="hero__ctas" style="margin-top:2rem;">
-    <a class="btn btn--solid" href="https://maps.google.com/?q=Via+Valera+Anzano+del+Parco" target="_blank" rel="noopener">Apri la mappa</a>
-    <a class="btn btn--ghost" href="tel:+390000000000">Chiama</a>
-  </div>
-</section>
-
-<!-- TAB BAR MOBILE -->
-<nav class="tab-bar" aria-label="Navigazione rapida">
-  <a href="#hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</a>
-  <a href="#gineria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3h8l1 6-3 3v9H10v-9L7 9z"/></svg>Gineria</a>
-  <a href="#eventi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Eventi</a>
-  <a href="#contatti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>Dove siamo</a>
-</nav>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-/* ============================================================
-   1. THEME ENGINE — data-time-of-day sul <body>
-   Meccanismo robusto (funziona ovunque, non richiede scroll-
-   driven animation): calcola l'avanzamento dello scroll e imposta
-   un attributo sul body, che via CSS smorza dolcemente i colori
-   di nav e superfici. È il livello "affidabile"; l'Arco del
-   Giorno sopra è il livello "decorativo" via CSS nativo.
-   ============================================================ */
-(function themeEngine(){
-  const body = document.body;
-  let ticking = false;
-
-  function update(){
-    const doc = document.documentElement;
-    const max = doc.scrollHeight - window.innerHeight;
-    const progress = max > 0 ? window.scrollY / max : 0;
-
-    document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(3));
-
-    const phase = progress < 0.4 ? 'day' : progress < 0.68 ? 'dusk' : 'night';
-    if (body.dataset.timeOfDay !== phase) body.dataset.timeOfDay = phase;
-
-    ticking = false;
-  }
-
-  window.addEventListener('scroll', () => {
-    if (!ticking){ requestAnimationFrame(update); ticking = true; }
-  }, { passive:true });
-
-  update();
-})();
-
-/* ============================================================
-   2. FALLBACK REVEAL — per browser senza animation-timeline:view()
-   ============================================================ */
-(function revealFallback(){
-  const supportsViewTimeline = window.CSS && CSS.supports('animation-timeline: view()');
-  if (supportsViewTimeline) return; // il CSS nativo gestisce già tutto
-
-  const targets = document.querySelectorAll('.gineria__tag, .event-card, .hero__shadow');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting){
-        e.target.style.opacity = 1;
-        e.target.style.transform = 'none';
-      }
-    });
-  }, { threshold: 0.25 });
-  targets.forEach(t => io.observe(t));
-})();
-
-/* ============================================================
-   3. EVENTI — dati statici (in produzione: generati da Decap CMS
-   in un file events.json versionato nel repo, zero backend)
-   ============================================================ */
+const LOCATION = 'Cafè degli Artisti, Via Valera, Anzano del Parco (CO)';
 const EVENTS = [
-  {
-    id: 'live-10lug',
-    category: 'live',
-    title: 'Note al Tramonto — Duo Acustico',
-    start: '2026-07-10T21:00:00+02:00',
-    end:   '2026-07-10T23:30:00+02:00',
-    description: 'Chitarra e voce dal vivo sul terrazzo. Ingresso libero, tavoli su prenotazione.'
-  },
-  {
-    id: 'tema-17lug',
-    category: 'tema',
-    title: 'Gin & Vinili — DJ set e degustazione',
-    start: '2026-07-17T21:30:00+02:00',
-    end:   '2026-07-18T01:00:00+02:00',
-    description: 'Degustazione guidata di 4 gin botanici abbinata a un DJ set in vinile.'
-  },
-  {
-    id: 'tema-24lug',
-    category: 'tema',
-    title: 'Assaggi di Sicilia',
-    start: '2026-07-24T20:00:00+02:00',
-    end:   '2026-07-24T23:00:00+02:00',
-    description: 'Serata a tema regionale: taglieri, vini e amari artigianali siciliani.'
-  },
-  {
-    id: 'sport-19lug',
-    category: 'sport',
-    title: 'Grande Match Night — Maxischermo Sky & DAZN',
-    start: '2026-07-19T20:30:00+02:00',
-    end:   '2026-07-19T23:00:00+02:00',
-    description: 'La partita in diretta sul maxischermo, taglieri e drink al tavolo.'
-  }
+  { id:'live-10lug', category:'Live music', title:'Note al Tramonto', start:'2026-07-10T21:00:00+02:00', end:'2026-07-10T23:30:00+02:00', description:'Duo acustico dal vivo. Ingresso libero, tavoli su prenotazione.' },
+  { id:'tema-17lug', category:'Serata a tema', title:'Gin & Vinili', start:'2026-07-17T21:30:00+02:00', end:'2026-07-18T01:00:00+02:00', description:'Degustazione guidata di 4 gin botanici, DJ set in vinile.' },
+  { id:'sport-19lug', category:'Sport', title:'Match Night', start:'2026-07-19T20:30:00+02:00', end:'2026-07-19T23:00:00+02:00', description:'Diretta sul maxischermo, Sky e DAZN. Taglieri al tavolo.' }
 ];
 
-const LOCATION = 'Cafè degli Artisti, Via Valera, Anzano del Parco (CO)';
-
-/* --- utilità date --- */
 function pad(n){ return String(n).padStart(2,'0'); }
-function toUTCStamp(dateInput){
-  const d = new Date(dateInput);
-  return `${d.getUTCFullYear()}${pad(d.getUTCMonth()+1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
-}
-function escapeICS(text){
-  return String(text).replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n');
-}
+function toUTCStamp(d){ d = new Date(d); return `${d.getUTCFullYear()}${pad(d.getUTCMonth()+1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`; }
+function esc(t){ return String(t).replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n'); }
 
-/* --- genera un file .ics valido, interamente lato client --- */
-function buildICS(event){
-  const lines = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Cafe degli Artisti//Eventi//IT',
-    'CALSCALE:GREGORIAN',
-    'METHOD:PUBLISH',
-    'BEGIN:VEVENT',
-    `UID:${event.id}@cafedegliartisti.it`,
-    `DTSTAMP:${toUTCStamp(new Date())}`,
-    `DTSTART:${toUTCStamp(event.start)}`,
-    `DTEND:${toUTCStamp(event.end)}`,
-    `SUMMARY:${escapeICS(event.title)}`,
-    `DESCRIPTION:${escapeICS(event.description)}`,
-    `LOCATION:${escapeICS(LOCATION)}`,
-    'END:VEVENT',
-    'END:VCALENDAR'
-  ];
-  return lines.join('\r\n');
+function buildICS(e){
+  return [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cafe degli Artisti//Eventi//IT','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+    'BEGIN:VEVENT', `UID:${e.id}@cafedegliartisti.it`, `DTSTAMP:${toUTCStamp(new Date())}`,
+    `DTSTART:${toUTCStamp(e.start)}`, `DTEND:${toUTCStamp(e.end)}`,
+    `SUMMARY:${esc(e.title)}`, `DESCRIPTION:${esc(e.description)}`, `LOCATION:${esc(LOCATION)}`,
+    'END:VEVENT','END:VCALENDAR'
+  ].join('\r\n');
 }
-
-/* --- scarica il .ics (Apple Calendar, Outlook, ecc.) --- */
-function downloadICS(event){
-  const blob = new Blob([buildICS(event)], { type: 'text/calendar;charset=utf-8' });
+function downloadICS(e){
+  const blob = new Blob([buildICS(e)], { type:'text/calendar;charset=utf-8' });
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `${event.id}.ics`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
+  const a = document.createElement('a'); a.href = url; a.download = `${e.id}.ics`;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
 }
-
-/* --- link statico precompilato per Google Calendar (nessuna API) --- */
-function googleCalendarLink(event){
-  const params = new URLSearchParams({
-    action: 'TEMPLATE',
-    text: event.title,
-    dates: `${toUTCStamp(event.start)}/${toUTCStamp(event.end)}`,
-    details: event.description,
-    location: LOCATION
-  });
-  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+function googleLink(e){
+  const p = new URLSearchParams({ action:'TEMPLATE', text:e.title, dates:`${toUTCStamp(e.start)}/${toUTCStamp(e.end)}`, details:e.description, location:LOCATION });
+  return `https://calendar.google.com/calendar/render?${p.toString()}`;
 }
-
-/* --- rendering delle card-evento --- */
-const CATEGORY_LABEL = { live: 'Live Music', tema: 'Serata a tema', sport: 'Sport' };
-
-function formatDate(iso){
+function fmtDate(iso){
   const d = new Date(iso);
-  return d.toLocaleDateString('it-IT', { weekday:'short', day:'2-digit', month:'short' }) +
-         ' · ' + d.toLocaleTimeString('it-IT', { hour:'2-digit', minute:'2-digit' });
+  return d.toLocaleDateString('it-IT',{weekday:'short',day:'2-digit',month:'short'}) + ' · ' + d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
 }
 
-function renderEvents(filter){
-  const list = document.getElementById('eventList');
-  const items = EVENTS.filter(e => filter === 'all' || e.category === filter);
-
-  list.innerHTML = items.map(e => `
-    <article class="event-card" data-category="${e.category}">
-      <span class="event-card__date">${formatDate(e.start)} · ${CATEGORY_LABEL[e.category]}</span>
-      <h3 class="event-card__title">${e.title}</h3>
-      <p class="event-card__desc">${e.description}</p>
-      <div class="event-card__actions">
-        <a class="btn btn--neon" href="${googleCalendarLink(e)}" target="_blank" rel="noopener">+ Google Calendar</a>
-        <button class="btn btn--ghost" data-ics="${e.id}">Scarica .ics (Apple/Outlook)</button>
+function renderFlyers(){
+  const wall = document.getElementById('flyerWall');
+  wall.innerHTML = EVENTS.map(e => `
+    <article class="flyer" data-id="${e.id}">
+      <span class="flyer__tape flyer__tape--l"></span>
+      <span class="flyer__tape flyer__tape--r"></span>
+      <span class="flyer__cat">${e.category}</span>
+      <div class="flyer__date">${fmtDate(e.start)}</div>
+      <h3 class="flyer__title">${e.title}</h3>
+      <p class="flyer__desc">${e.description}</p>
+      <div class="flyer__action">
+        <span class="hole-mark"></span>
+        <button class="punch-btn" type="button" aria-label="Perfora per salvare in calendario: ${e.title}">
+          <span class="punch-btn__hole" aria-hidden="true"></span> Perfora · Salva in calendario
+        </button>
+        <div class="stamp-row">
+          <a class="stamp stamp--google" href="${googleLink(e)}" target="_blank" rel="noopener">Google</a>
+          <button class="stamp stamp--ics" type="button" data-ics="${e.id}">.ics</button>
+        </div>
       </div>
     </article>
   `).join('');
 
-  list.querySelectorAll('[data-ics]').forEach(btn => {
+  wall.querySelectorAll('.punch-btn').forEach(btn => {
+    btn.addEventListener('click', () => btn.closest('.flyer').classList.add('is-punched'));
+  });
+  wall.querySelectorAll('[data-ics]').forEach(btn => {
     btn.addEventListener('click', () => {
       const ev = EVENTS.find(e => e.id === btn.dataset.ics);
       if (ev) downloadICS(ev);
+      btn.classList.add('is-done'); btn.textContent = 'Salvato ✓';
     });
   });
+}
+renderFlyers();
 
-  document.getElementById('filterStatus').textContent =
-    `${items.length} eventi mostrati per la categoria ${filter === 'all' ? 'tutti' : CATEGORY_LABEL[filter]}.`;
+(function chronometer(){
+  const timeEl = document.getElementById('chronoTime');
+  const secEl  = document.getElementById('chronoSec');
+  const chronoBox = document.getElementById('chrono');
+  const START_MIN = 7*60, END_MIN = 25*60;
+  let nightTriggered = false;
+
+  function update(){
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    const totalMin = Math.round(START_MIN + progress * (END_MIN - START_MIN));
+    const hh = Math.floor(totalMin/60) % 24, mm = totalMin % 60;
+    timeEl.textContent = `${pad(hh)}:${pad(mm)}`;
+
+    const isNight = totalMin >= 19*60;
+    if (isNight !== nightTriggered){
+      nightTriggered = isNight;
+      document.body.dataset.phase = isNight ? 'night' : 'day';
+      chronoBox.classList.add('is-glitch');
+      setTimeout(() => chronoBox.classList.remove('is-glitch'), 500);
+    }
+  }
+  let ticking = false;
+  window.addEventListener('scroll', () => { if(!ticking){ requestAnimationFrame(()=>{update(); ticking=false;}); ticking=true; } }, {passive:true});
+  update();
+
+  let last = 0;
+  function tickSeconds(ts){
+    if (ts - last > 100){
+      const fastSec = Math.floor((Date.now()/1000*8) % 60);
+      secEl.textContent = pad(fastSec);
+      last = ts;
+    }
+    requestAnimationFrame(tickSeconds);
+  }
+  requestAnimationFrame(tickSeconds);
+})();
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function tearPolygon(baseline){
+  const jitter = [0,-6,4,-9,7,-4,8,-3,5,0];
+  const n = jitter.length;
+  const pts = [`0% -20%`, `100% -20%`, `100% 100%`];
+  for (let i = n-1; i >= 0; i--){
+    const x = (i/(n-1))*100;
+    pts.push(`${x}% ${baseline + jitter[i]}%`);
+  }
+  return `polygon(${pts.join(',')})`;
 }
 
-document.querySelectorAll('.chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed','false'));
-    chip.setAttribute('aria-pressed','true');
-    renderEvents(chip.dataset.filter);
-  });
-});
+if (!reduceMotion && window.gsap && window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
 
-renderEvents('all');
+  gsap.matchMedia().add(
+    { desktop:'(min-width: 761px)', mobile:'(max-width: 760px)' },
+    (ctx) => {
+      const scrubLength = ctx.conditions.mobile ? '+=70%' : '+=140%';
+
+      gsap.fromTo('#layerDay',
+        { clipPath: tearPolygon(100) },
+        {
+          clipPath: tearPolygon(-25),
+          ease:'none',
+          scrollTrigger:{ trigger:'#tearStage', start:'top top', end:scrubLength, scrub:true, pin:true }
+        }
+      );
+
+      gsap.to('#vinePath', {
+        strokeDashoffset:0, ease:'none',
+        scrollTrigger:{ trigger:'#tearStage', start:'top top', end:scrubLength, scrub:true }
+      });
+
+      gsap.from('#wordL', { xPercent:-30, ease:'none', scrollTrigger:{ trigger:'.act0', start:'top top', end:'bottom top', scrub:true } });
+      gsap.from('#wordR', { xPercent:30,  ease:'none', scrollTrigger:{ trigger:'.act0', start:'top top', end:'bottom top', scrub:true } });
+    }
+  );
+} else {
+  document.getElementById('layerDay').style.transition = 'opacity .6s ease';
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (!e.isIntersecting) e.target.style.opacity = 0; });
+  }, { threshold:0, rootMargin:'-40% 0px -40% 0px' });
+  io.observe(document.getElementById('tearStage'));
+}
 </script>
 </body>
 </html>
