@@ -8,23 +8,23 @@
 <meta name="theme-color" content="#060607">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥃</text></svg>">
 
-<!-- 1. Font di Design System -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<!-- Icone di Navigazione -->
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
 <style>
-/* */
+/* ==========================================================
+   DESIGN SYSTEM & VARIABLES
+   ========================================================== */
 :root {
-  --paper: #EDE9DD;     /* Base Giorno: carta riciclata */
+  --paper: #EDE9DD;     /* Base Giorno */
   --ink: #0B0B0C;       /* Nero strutturale */
-  --whistle: #FF3B1F;   /* Rosso Sportivo per il Giorno */
-  --void: #060607;      /* Base Notte: buio profondo */
+  --whistle: #FF3B1F;   /* Rosso Sportivo */
+  --void: #060607;      /* Base Notte */
   --magenta: #FF2FB0;   /* Neon Live */
   --toxic: #B6FF3C;     /* Verde botanico fluo */
-  --amber: #FFB020;     /* Ambra distillato (colore ponte) */
+  --amber: #FFB020;     /* Ambra distillato */
 
   --f-display: "Anton", sans-serif;
   --f-body: "Space Grotesk", sans-serif;
@@ -40,7 +40,8 @@ body {
   color: var(--ink);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-  padding-bottom: 70px; /* Spazio per tab bar mobile */
+  padding-bottom: 70px;
+  transition: background-color .4s ease, color .4s ease;
 }
 
 body[data-phase="night"] {
@@ -84,9 +85,7 @@ p { line-height: 1.5; }
   opacity: 1; color: var(--amber);
 }
 
-/* ==========================================================
-   IL CRONOMETRO VIVENTE (Firma Visiva Persistente)
-   ========================================================== */
+/* Il Cronometro */
 .chrono {
   position: fixed; top: 0; right: 0; z-index: 90;
   display: flex; align-items: center; gap: .6rem;
@@ -137,29 +136,47 @@ p { line-height: 1.5; }
 }
 
 /* ==========================================================
-   LO STRAPPO DEL TEMPO (Transizione Day-Night)
+   STREAMING_CHUNK: Styling the transition stage layout and its layers...
    ========================================================== */
 .tear-stage { position: relative; height: 100svh; }
 .tear-stage__inner { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .tear-layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
 .tear-layer--day {
-  background: var(--paper); color: var(--ink); z-index: 3;
+  background: var(--paper); color: var(--ink) !important; z-index: 3;
   clip-path: polygon(0% -20%, 100% -20%, 100% 100%, 0% 100%);
+}
+.tear-layer--day div {
+  color: var(--ink) !important; /* Force readable text regardless of theme state color changes */
 }
 .tear-layer--night {
   z-index: 1;
   background: conic-gradient(from 220deg at 80% -5%, rgba(255,47,176,.2), transparent 40%),
               conic-gradient(from 40deg at 20% 110%, rgba(182,255,60,.15), transparent 45%), var(--void);
-  color: var(--paper);
+  color: var(--paper) !important;
+}
+.tear-layer--night div {
+  color: var(--paper) !important;
 }
 .tear-layer h2 { font-size: clamp(2.5rem, 11vw, 6rem); }
 .tear-layer__sub { font-family: var(--f-mono); font-size: .9rem; margin-top: 1rem; opacity: .8; }
-.tear-layer--night .tear-layer__sub { color: var(--toxic); }
+.tear-layer--day .tear-layer__sub { color: var(--ink) !important; }
+.tear-layer--night .tear-layer__sub { color: var(--toxic) !important; opacity: 1; }
+
+/* Posizionamento fisso ed eccellente della vite (SVG) */
+.vine { 
+  position: absolute; 
+  inset: 0; 
+  width: 100%; 
+  height: 100%; 
+  pointer-events: none; 
+  opacity: .35; 
+  z-index: 1; 
+}
+.vine path { stroke: var(--toxic); stroke-width: 1.5; fill: none; }
 
 /* ==========================================================
    ATTO 1 — LA GINERIA AVANGUARDIA (Showcase & Matchmaker)
    ========================================================== */
-/* */
 .act1 {
   background: var(--void); color: var(--paper); padding: 6rem 1.5rem;
   border-top: 1px solid rgba(237, 233, 221, 0.1); position: relative; z-index: 2;
@@ -209,9 +226,95 @@ p { line-height: 1.5; }
 .gin-card__desc { font-size: .9rem; opacity: .7; line-height: 1.5; }
 
 /* ==========================================================
+   STREAMING_CHUNK: Styling the AI Cyber-Sommelier terminal module...
+   ========================================================== */
+.act-ai {
+  background: #09090b; color: var(--paper); padding: 5rem 1.5rem;
+  border-top: 1px solid rgba(182, 255, 60, 0.1); position: relative; z-index: 2;
+}
+.act-ai__inner {
+  max-width: 900px; margin: 0 auto;
+  border: 2px solid var(--toxic); border-radius: 16px;
+  background: #020204; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(182, 255, 60, 0.05);
+}
+.act-ai__header {
+  background: var(--toxic); color: var(--void); padding: 1.25rem;
+  font-family: var(--f-mono); font-weight: 700; font-size: .9rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.act-ai__status {
+  display: flex; align-items: center; gap: .5rem; font-size: .75rem;
+  text-transform: uppercase;
+}
+.status-pulse {
+  width: 8px; height: 8px; background: var(--void); border-radius: 50%;
+  animation: pulse-glow 1.5s infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: .4; }
+  50% { opacity: 1; }
+}
+.act-ai__body { padding: 2rem; }
+.act-ai__prompt {
+  font-family: var(--f-body); font-size: 1.1rem; opacity: .9; margin-bottom: 1.5rem;
+}
+.act-ai__chips {
+  display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 2rem;
+}
+.ai-chip {
+  background: rgba(237, 233, 221, 0.05); border: 1px solid rgba(237, 233, 221, 0.15);
+  color: var(--paper); padding: .5rem 1rem; border-radius: 8px;
+  font-family: var(--f-mono); font-size: .75rem; cursor: pointer;
+  transition: all .2s ease;
+}
+.ai-chip:hover {
+  background: rgba(182, 255, 60, 0.1); border-color: var(--toxic); color: var(--toxic);
+}
+.act-ai__console {
+  background: #07070a; border: 1px solid rgba(237, 233, 221, 0.1);
+  border-radius: 8px; padding: 1.5rem; font-family: var(--f-mono);
+  font-size: .95rem; line-height: 1.6; color: #3dfc72;
+  min-height: 120px; position: relative; margin-bottom: 1.5rem;
+}
+.console-cursor {
+  display: inline-block; width: 8px; height: 1.1rem;
+  background: #3dfc72; animation: blink 1s infinite;
+  vertical-align: middle; margin-left: 2px;
+}
+@keyframes blink {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+.act-ai__visualizer {
+  width: 100%; height: 50px; background: rgba(0,0,0,0.2);
+  border-radius: 6px; margin-bottom: 1.5rem; display: block;
+}
+.act-ai__input-wrap {
+  display: flex; gap: .75rem;
+}
+.act-ai__input {
+  flex: 1; background: #07070a; border: 1px solid rgba(237, 233, 221, 0.2);
+  border-radius: 8px; padding: .85rem 1rem; color: var(--paper);
+  font-family: var(--f-body); font-size: 1rem; outline: none;
+  transition: border-color .2s;
+}
+.act-ai__input:focus { border-color: var(--toxic); }
+.act-ai__submit {
+  background: var(--toxic); color: var(--void); border: none;
+  border-radius: 8px; padding: 0 1.5rem; font-family: var(--f-mono);
+  font-weight: 700; font-size: .85rem; text-transform: uppercase;
+  cursor: pointer; display: flex; align-items: center; gap: .5rem;
+  transition: transform .1s, background-color .2s;
+}
+.act-ai__submit:active { transform: scale(0.97); }
+.act-ai__submit:disabled {
+  background: #242c16; color: #4e5c38; cursor: not-allowed;
+}
+
+/* ==========================================================
    ATTO 2 — LA BUSTA DEL CIBO (Food Chalkboard)
    ========================================================== */
-/* */
 .act2 {
   background: var(--paper); color: var(--ink); padding: 6rem 1.5rem;
   position: relative; z-index: 2;
@@ -233,9 +336,8 @@ p { line-height: 1.5; }
 .food-item__desc { font-size: .95rem; opacity: .8; margin-top: .5rem; max-width: 55ch; }
 
 /* ==========================================================
-   ATTO 3 — IL VENERDÌ LIVE (Card a Timbro Autonome)
+   STREAMING_CHUNK: Styling the dynamic live flyer wall with standard constraints...
    ========================================================== */
-/* */
 .act3 {
   position: relative; z-index: 2; padding: 6rem 1.5rem;
   background: conic-gradient(from 180deg at 85% 0%, rgba(255, 47, 176, 0.12), transparent 35%), var(--void);
@@ -308,7 +410,6 @@ p { line-height: 1.5; }
 /* ==========================================================
    IL MURO DELLE RECENSIONI GOOGLE (Poster Murales)
    ========================================================== */
-/* */
 .act-reviews {
   background: var(--paper); color: var(--ink); padding: 6rem 1.5rem;
   position: relative; z-index: 2; border-top: 1.5px solid var(--ink);
@@ -386,10 +487,11 @@ p { line-height: 1.5; }
       </div>
     </div>
     <div class="tear-layer tear-layer--day" id="layerDay">
+      <!-- SVG originariamente restaurato e reso asincrono nello spazio -->
       <svg class="vine" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
         <path id="vinePath" d="M0,40 C60,60 40,120 100,110 C160,100 140,40 200,60" stroke-dasharray="400" stroke-dashoffset="400"/>
       </svg>
-      <div>
+      <div style="position: relative; z-index: 5;">
         <h2>Caffetteria &<br>Sport</h2>
         <p class="tear-layer__sub">ATTO 1 / LA METAMORFOSI — Sfiziosità e relax in struttura sportiva.</p>
       </div>
@@ -398,7 +500,6 @@ p { line-height: 1.5; }
 </section>
 
 <!-- ATTO 1 — LA GINERIA -->
-<!-- -->
 <section class="act1" id="gineria">
   <div class="act1__header">
     <span class="act1__eyebrow">Atto 2 / La Gineria d'Avanguardia</span>
@@ -418,6 +519,43 @@ p { line-height: 1.5; }
   </div>
 </section>
 
+<!-- ATTO 1B — L'ORACOLO BOTANICO (AI Cyber-Sommelier) -->
+<section class="act-ai" id="oracolo">
+  <div class="act-ai__inner">
+    <div class="act-ai__header">
+      <span>SYSTEM_SHELL_v1.0.8 // CAFÈ DEGLI ARTISTI</span>
+      <div class="act-ai__status">
+        <div class="status-pulse"></div>
+        <span id="oracoloStatus">Pronto all'ascolto</span>
+      </div>
+    </div>
+    <div class="act-ai__body">
+      <p class="act-ai__prompt">Seleziona un'atmosfera o scrivi come ti senti oggi. L'Oracolo Botanico distorcerà le 200 etichette di Gin del locale per offrirti il drink ideale e una verità amara sul tempo.</p>
+      
+      <div class="act-ai__chips">
+        <button class="ai-chip" onclick="selectMood('🍸 Malinconico per il tempo che scorre')">🍸 Malinconico</button>
+        <button class="ai-chip" onclick="selectMood('⚡️ Elettrizzato, pronto per la musica live')">⚡️ Elettrizzato</button>
+        <button class="ai-chip" onclick="selectMood('🧘 Distrutto post-allenamento sui campi')">🧘 Post-Allenamento</button>
+        <button class="ai-chip" onclick="selectMood('🌀 In cerca d\'ispirazione folle e artistica')">🌀 In cerca d'ispirazione</button>
+      </div>
+
+      <div class="act-ai__console" id="oracoloResponse">
+        INTERROGAZIONE_SISTEMA_ // In attesa di input... <span class="console-cursor"></span>
+      </div>
+
+      <canvas class="act-ai__visualizer" id="canvasWave"></canvas>
+
+      <div class="act-ai__input-wrap">
+        <input type="text" class="act-ai__input" id="aiInput" placeholder="Come ti senti oggi? (es: stanco, carico, romantico...)" onkeydown="if(event.key==='Enter') queryOracolo()">
+        <button class="act-ai__submit" id="aiSubmit" onclick="queryOracolo()">
+          <span>Interroga</span>
+          <i class="material-icons" style="font-size: 1.1rem;">bolt</i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ATTO 2 — LA BUSTA DEL CIBO -->
 <section class="act2" id="food">
   <div class="act2__inner">
@@ -433,7 +571,6 @@ p { line-height: 1.5; }
 </section>
 
 <!-- ATTO 3 — IL VENERDÌ LIVE (Eterno & Autonomo) -->
-<!-- -->
 <section class="act3" id="eventi">
   <div class="act3__head">
     <span class="act3__eyebrow">Atto 4 / Palinsesto Perpetuo</span>
@@ -446,7 +583,6 @@ p { line-height: 1.5; }
 </section>
 
 <!-- IL MURO DELLE RECENSIONI GOOGLE -->
-<!-- -->
 <section class="act-reviews" id="recensioni">
   <div class="act-reviews__inner">
     <span class="act1__eyebrow" style="color: var(--whistle);">La Parola degli Artisti</span>
@@ -518,6 +654,10 @@ p { line-height: 1.5; }
     <i class="material-icons">local_bar</i>
     <span>Gineria</span>
   </button>
+  <button class="bottom-nav__item" data-target="oracolo">
+    <i class="material-icons">psychology</i>
+    <span>Oracolo</span>
+  </button>
   <button class="bottom-nav__item" data-target="food">
     <i class="material-icons">restaurant_menu</i>
     <span>Bistrot</span>
@@ -526,16 +666,11 @@ p { line-height: 1.5; }
     <i class="material-icons">event</i>
     <span>Eventi</span>
   </button>
-  <button class="bottom-nav__item" data-target="contatti">
-    <i class="material-icons">place</i>
-    <span>Dove siamo</span>
-  </button>
 </nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-/* */
 const LOCATION = 'Cafè degli Artisti, Via Valera, Anzano del Parco (CO)';
 
 const GINS = [
@@ -554,7 +689,6 @@ const FOOD_ITEMS = [
   { title: 'Toast Maxi dello Sportivo', price: '€ 6.00', desc: 'Pane extra-large ai cereali, prosciutto cotto scelto, formaggio filante d’alpeggio, pomodoro.' }
 ];
 
-/* */
 // Calcola matematicamente i prossimi weekend per rendere il locale 100% autogestito
 function getNextDayOfWeek(date, dayOfWeek) {
   const resultDate = new Date(date.getTime());
@@ -570,7 +704,6 @@ function generateDynamicEvents() {
   let nextSaturday = getNextDayOfWeek(today, 6);
   let nextSunday = getNextDayOfWeek(today, 0);
 
-  // Se l'evento è già passato oggi (es. siamo venerdì notte), calcola la settimana successiva
   if (today.getDay() === 5 && today.getHours() >= 23) {
     nextFriday.setDate(nextFriday.getDate() + 7);
   }
@@ -581,7 +714,6 @@ function generateDynamicEvents() {
     nextSunday.setDate(nextSunday.getDate() + 7);
   }
 
-  // Definisci i palinsesti ricorrenti
   return [
     {
       id: 'live-venerdi',
@@ -612,7 +744,6 @@ function generateDynamicEvents() {
 
 const DYNAMIC_EVENTS = generateDynamicEvents();
 
-/* */
 function pad(n){ return String(n).padStart(2,'0'); }
 function toUTCStamp(d){ d = new Date(d); return `${d.getUTCFullYear()}${pad(d.getUTCMonth()+1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`; }
 function esc(t){ return String(t).replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n'); }
@@ -644,7 +775,9 @@ function fmtDate(iso){
   return d.toLocaleDateString('it-IT',{weekday:'short',day:'2-digit',month:'short'}) + ' · ' + d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
 }
 
-/* */
+/* ==========================================================
+   STREAMING_CHUNK: Dynamic Rendering Engine for UI grids and layers...
+   ========================================================== */
 function renderGineria(filter = 'all') {
   const container = document.getElementById('ginGrid');
   const filtered = filter === 'all' ? GINS : GINS.filter(g => g.category === filter);
@@ -708,12 +841,10 @@ function renderFlyers(){
   });
 }
 
-// Inizializzazione Rendering Statico
 renderGineria();
 renderFood();
 renderFlyers();
 
-// Filtri Gineria interattivi
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', (e) => {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('is-active'));
@@ -722,7 +853,9 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
   });
 });
 
-/* */
+/* ==========================================================
+   STREAMING_CHUNK: Chronometer engine with precise layout styling...
+   ========================================================== */
 (function chronometer(){
   const timeEl = document.getElementById('chronoTime');
   const secEl  = document.getElementById('chronoSec');
@@ -761,7 +894,9 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
   requestAnimationFrame(tickSeconds);
 })();
 
-/* */
+/* ==========================================================
+   SCROLL-DRIVEN ANIMATIONS
+   ========================================================== */
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function tearPolygon(baseline){
@@ -809,8 +944,9 @@ if (!reduceMotion && window.gsap && window.ScrollTrigger){
   io.observe(document.getElementById('tearStage'));
 }
 
-/* */
-// Controllo Navigazione Bottom Tab Bar (Mobile)
+/* ==========================================================
+   NAVIGATION & BOTTOM NAV SPY
+   ========================================================== */
 document.querySelectorAll('.bottom-nav__item').forEach(btn => {
   btn.addEventListener('click', () => {
     const targetId = btn.dataset.target;
@@ -826,8 +962,7 @@ document.querySelectorAll('.bottom-nav__item').forEach(btn => {
   });
 });
 
-// Evidenzia pulsante attivo durante lo scroll
-const sections = ['hero', 'gineria', 'food', 'eventi', 'contatti'];
+const sections = ['hero', 'gineria', 'oracolo', 'food', 'eventi', 'contatti'];
 window.addEventListener('scroll', () => {
   let currentActive = 'hero';
   sections.forEach(secId => {
@@ -843,6 +978,158 @@ window.addEventListener('scroll', () => {
     btn.classList.toggle('is-active', btn.dataset.target === currentActive);
   });
 });
+
+/* ==========================================================
+   STREAMING_CHUNK: Setting up the Gemini Oracolo Botanico logic...
+   ========================================================== */
+const apiKey = ""; // Runtime auto-inject placeholder
+let isGenerating = false;
+
+const canvas = document.getElementById('canvasWave');
+const ctx = canvas.getContext('2d');
+let animFrameId = null;
+let wavePhase = 0;
+
+function resizeCanvas() {
+  canvas.width = canvas.parentElement.clientWidth;
+  canvas.height = 50;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function drawWave(active = false) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.beginPath();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = active ? '#B6FF3C' : '#3dfc72';
+  
+  const points = canvas.width;
+  const amplitude = active ? 18 : 3;
+  const frequency = active ? 0.05 : 0.015;
+  const speed = active ? 0.25 : 0.05;
+
+  for (let i = 0; i < points; i++) {
+    const y = canvas.height / 2 + Math.sin(i * frequency + wavePhase) * amplitude * Math.sin(i * 0.005);
+    if (i === 0) {
+      ctx.moveTo(i, y);
+    } else {
+      ctx.lineTo(i, y);
+    }
+  }
+  ctx.stroke();
+  wavePhase += speed;
+  animFrameId = requestAnimationFrame(() => drawWave(active));
+}
+drawWave(false);
+
+function selectMood(moodText) {
+  document.getElementById('aiInput').value = moodText;
+  queryOracolo();
+}
+
+async function fetchWithRetry(url, options, retries = 3, delay = 1000) {
+  try {
+    const response = await fetch(url, options);
+    if (!response.ok) {
+      if (retries > 0 && (response.status === 429 || response.status >= 500)) {
+        await new Promise(res => setTimeout(res, delay));
+        return fetchWithRetry(url, options, retries - 1, delay * 2);
+      }
+      throw new Error(`HTTP Error: ${response.status}`);
+    }
+    return response;
+  } catch (err) {
+    if (retries > 0) {
+      await new Promise(res => setTimeout(res, delay));
+      return fetchWithRetry(url, options, retries - 1, delay * 2);
+    }
+    throw err;
+  }
+}
+
+async function queryOracolo() {
+  const inputEl = document.getElementById('aiInput');
+  const query = inputEl.value.trim();
+  if (!query || isGenerating) return;
+
+  isGenerating = true;
+  inputEl.value = "";
+  
+  const statusEl = document.getElementById('oracoloStatus');
+  const responseBox = document.getElementById('oracoloResponse');
+  const submitBtn = document.getElementById('aiSubmit');
+
+  statusEl.textContent = "L'Oracolo sta distillando...";
+  submitBtn.disabled = true;
+  
+  cancelAnimationFrame(animFrameId);
+  drawWave(true);
+
+  responseBox.innerHTML = `ANALOG_READING // Raccolgo estratti di ginepro... sintonizzazione sui live... <span class="console-cursor"></span>`;
+
+  const systemPrompt = `
+    Sei l'Oracolo Botanico del Cafè degli Artisti di Anzano del Parco. Un locale con due anime: di giorno sport e caffè, di notte club di gineria d'avanguardia con oltre 200 etichette di gin e musica live. 
+    Rispondi in italiano con un tono carismatico, rock-misterioso, brutalista e poetico (massimo 2-3 frasi brevi, stile barista filosofo di notte che ha visto scorrere fiumi di gin e ore). 
+    Ricevi in input il 'mood' o la richiesta dell'utente. Proponigli una combinazione folle basata sui Gin reali (es. Opihr, Neptunia, Tanqueray 10, Malfy) o bitter del locale, accompagnando il drink con una suggestione goliardica o filosofica sul tempo che scorre ad Anzano del Parco. 
+    Rimani breve, incisivo e dall'atmosfera notturna impeccabile.
+  `;
+
+  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+  const payload = {
+    contents: [{ parts: [{ text: query }] }],
+    systemInstruction: {
+      parts: [{ text: systemPrompt }]
+    }
+  };
+
+  try {
+    const response = await fetchWithRetry(apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    const result = await response.json();
+    const candidate = result.candidates?.[0];
+    let replyText = "";
+
+    if (candidate && candidate.content?.parts?.[0]?.text) {
+      replyText = candidate.content.parts[0].text;
+    } else {
+      replyText = "SISTEMA_SOVRACCARICO // Sembra che l'alcool sia finito nell'orologio. Ripristina il tempo e riprova.";
+    }
+
+    typeWriter(responseBox, replyText);
+
+  } catch (err) {
+    console.error("Errore Oracolo Gemini:", err);
+    typeWriter(responseBox, "ERRORE_SISTEMA_ // L'Oracolo è temporaneamente offline. Probabilmente sta cambiando fusto dietro il bancone. Riprova tra poco.");
+  } finally {
+    isGenerating = false;
+    statusEl.textContent = "Pronto all'ascolto";
+    submitBtn.disabled = false;
+    cancelAnimationFrame(animFrameId);
+    drawWave(false);
+  }
+}
+
+function typeWriter(element, text) {
+  element.innerHTML = "";
+  let i = 0;
+  const speed = 25;
+
+  function type() {
+    if (i < text.length) {
+      element.innerHTML = text.substring(0, i + 1) + `<span class="console-cursor"></span>`;
+      i++;
+      setTimeout(type, speed);
+    } else {
+      element.innerHTML = text + `<span class="console-cursor"></span>`;
+    }
+  }
+  type();
+}
 </script>
 </body>
 </html>
